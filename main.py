@@ -106,6 +106,41 @@ def alternar_status_assinatura(
     except ValueError:
         print("❌ Digite apenas um número válido.")
 
+def remover_assinatura(
+    assinaturas: list, repo: RepositorioAssinaturas
+) -> None:
+    """Remove permanentemente uma assinatura da lista e atualiza o JSON."""
+    if not assinaturas:
+        print("\nNenhuma assinatura cadastrada para remover.")
+        return
+
+    print("\n--- Remover Assinatura ---")
+    for indice, item in enumerate(assinaturas, start=1):
+        status = "ATIVA" if item.ativa else "CANCELADA"
+        print(f"[{indice}] {item.nome} ({item.moeda} {item.valor:.2f} | {status})")
+
+    try:
+        escolha = int(input("Digite o número da assinatura para excluir: ").strip())
+        if escolha < 1 or escolha > len(assinaturas):
+            print("❌ Número fora da lista.")
+            return
+
+        alvo = assinaturas[escolha - 1]
+        confirmacao = (
+            input(f"⚠️ Tem certeza que deseja excluir '{alvo.nome}' permanentemente? [S/N]: ")
+            .strip()
+            .upper()
+        )
+
+        if confirmacao == "S":
+            removida = assinaturas.pop(escolha - 1)
+            repo.salvar(assinaturas)
+            print(f"🗑️ Assinatura '{removida.nome}' removida com sucesso!")
+        else:
+            print("Operação cancelada. Nenhum dado foi apagado.")
+
+    except ValueError:
+        print("❌ Digite apenas um número válido.")
 
 def main() -> None:
     repo = RepositorioAssinaturas()
@@ -119,6 +154,7 @@ def main() -> None:
         print("1 - Ver relatório e gastos em R$")
         print("2 - Cadastrar nova assinatura")
         print("3 - Cancelar / Reativar assinatura")
+        print("4 - Remover assinatura permanentemente")
         print("0 - Sair")
 
         opcao = input("Escolha uma opção: ").strip()
@@ -129,6 +165,8 @@ def main() -> None:
             cadastrar_assinatura(assinaturas, repo)
         elif opcao == "3":
             alternar_status_assinatura(assinaturas, repo)
+        elif opcao == "4":
+            remover_assinatura(assinaturas, repo)
         elif opcao == "0":
             print("Até logo! Seus dados estão salvos.")
             break
