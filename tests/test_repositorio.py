@@ -37,7 +37,7 @@ def test_salvar_e_carregar_assinaturas_no_disco(tmp_path):
     assert carregadas[0].ativa is True
 
     assert carregadas[1].nome == "Spotify"
-    assert carregadas[1].ativa is False  # Lembrou que o Spotify estava cancelado!
+    assert carregadas[1].ativa is False  
 
     assert isinstance(carregadas[2], AssinaturaAnual)
     assert carregadas[2].moeda == "USD"

@@ -6,7 +6,7 @@ from src.services.repositorio import RepositorioAssinaturas
 def exibir_relatorio(assinaturas: list, conversor: ConversorMoeda) -> None:
     """Lista todas as assinaturas numeradas e mostra o resumo financeiro em BRL."""
     print("\n" + "=" * 55)
-    print(" 📊 RELATÓRIO DE ASSINATURAS (SUBTRACK)")
+    print(" 📊 RELATÓRIO DE ASSINATURAS (MULTISUB)")
     print("=" * 55)
 
     if not assinaturas:
@@ -150,7 +150,7 @@ def main() -> None:
     assinaturas = repo.carregar()
 
     while True:
-        print("\n=== MENU SUBTRACK ===")
+        print("\n=== MENU MULTISUB ===")
         print("1 - Ver relatório e gastos em R$")
         print("2 - Cadastrar nova assinatura")
         print("3 - Cancelar / Reativar assinatura")

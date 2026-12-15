@@ -5,7 +5,7 @@ from src.services.conversor import ConversorMoeda
 from src.services.repositorio import RepositorioAssinaturas
 
 # 1. Configuração básica da aba do navegador
-st.set_page_config(page_title="Subtrack", page_icon="💳", layout="wide")
+st.set_page_config(page_title="Multisub - Gerenciador de Assinaturas", page_icon="💳", layout="wide")
 
 
 @st.cache_resource
@@ -19,7 +19,7 @@ def main() -> None:
     conversor = obter_conversor()
     assinaturas = repo.carregar()
 
-    st.title("💳 Subtrack - Gerenciador de Assinaturas")
+    st.title("💳 Multisub - Gerenciador de Assinaturas")
     st.caption("Controle de gastos recorrentes com conversão automática para BRL")
 
     # =========================================================
